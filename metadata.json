@@ -1,0 +1,6 @@
+{
+  "name": "MediFind India",
+  "description": "India-first medicine & verified neighborhood pharmacy finder with live stock confidence, prescription OCR, same-salt alternatives, and pickup reservations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

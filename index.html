@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var currentFetch = typeof window.fetch === 'function' ? window.fetch.bind(window) : undefined;
+          if (currentFetch) {
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: true,
+              get: function () {
+                return currentFetch;
+              },
+              set: function (nextFetch) {
+                if (typeof nextFetch === 'function') {
+                  currentFetch = nextFetch;
+                }
+              }
+            });
+          }
+          if (typeof Window !== 'undefined' && Window.prototype) {
+            var protoDesc = Object.getOwnPropertyDescriptor(Window.prototype, 'fetch');
+            if (protoDesc && protoDesc.get && !protoDesc.set && protoDesc.configurable) {
+              Object.defineProperty(Window.prototype, 'fetch', {
+                configurable: true,
+                enumerable: protoDesc.enumerable,
+                get: function () {
+                  return currentFetch || protoDesc.get.call(this);
+                },
+                set: function (nextFetch) {
+                  if (typeof nextFetch === 'function') {
+                    currentFetch = nextFetch;
+                  }
+                }
+              });
+            }
+          }
+        } catch (err) {
+          // Ignore if descriptor is locked
+        }
+        window.addEventListener(
+          'error',
+          function (event) {
+            if (
+              event &&
+              ((typeof event.filename === 'string' && event.filename.indexOf('chrome-extension://') === 0) ||
+                (typeof event.message === 'string' && event.message.indexOf('Cannot set property fetch of #<Window>') !== -1))
+            ) {
+              event.stopImmediatePropagation();
+              event.preventDefault();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <title>MediFind India | Verified Neighborhood Medicine & Pharmacy Availability</title>
+    <meta name="description" content="India-first medicine & verified neighborhood pharmacy finder with live stock confidence, prescription OCR, same-salt alternatives, and pickup reservations." />
+    <meta property="og:title" content="MediFind India | Verified Neighborhood Medicine & Pharmacy Availability" />
+    <meta property="og:description" content="Find verified local pharmacies across India with confirmed stock, transparent pricing, prescription OCR matching, and pickup reservations." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased font-sans">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
