@@ -2,7 +2,7 @@
 
 ## Before inviting code contributions
 
-- Decide on a licence after checking ownership and third-party permissions. Update the README and contribution terms together. Until then, invite feedback and discuss terms before accepting code.
+- Check that contributions can be shared under the [MIT License](../LICENSE). Preserve third-party notices.
 - Enable private vulnerability reporting in repository settings if available. Verify the reporting link in SECURITY.md.
 - Check that GitHub Actions runs on a pull request. Consider requiring the project check before merging.
 - Pick a few [roadmap tasks](ROADMAP.md) that you can review this week. Confirm each problem, add reproduction steps and define what would resolve it. Use the “good first issue” label for small, well-explained tasks.

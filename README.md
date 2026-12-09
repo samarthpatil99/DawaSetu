@@ -56,6 +56,6 @@ Data can persist in browser storage. Use a separate browser profile, decline loc
 
 ## Project status and licensing
 
-The repository is public. The owner has not selected a project licence. No general reuse permission is offered here. Please discuss licensing before submitting code. Feedback, reproducible bug reports and accessibility observations are welcome.
+DawaSetu is available under the [MIT License](LICENSE). Copyright © 2026 Samarth Mohan Patil. Keep the copyright and permission notices when sharing copies or substantial portions. Third-party components retain their own licences.
 
 See the [contribution guide](CONTRIBUTING.md), [community expectations](CODE_OF_CONDUCT.md) and [maintainer checklist](docs/MAINTAINERS.md).

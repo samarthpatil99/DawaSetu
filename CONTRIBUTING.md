@@ -2,13 +2,13 @@
 
 Start with the [demo](README.md#run-locally). A useful first contribution is a report that another person can reproduce using only the sample catalogue.
 
-**Licensing is undecided.** Discuss permission and contribution terms with the maintainer before sending code. Only submit work you have permission to share.
+By submitting a contribution, you agree to share it under the [MIT License](LICENSE). Only submit work you have permission to share.
 
 ## Choose a task
 
 Check [open issues](https://github.com/samarthpatil99/DawaSetu/issues) and the [roadmap](docs/ROADMAP.md). Comment with your proposed change and how you will test it. Check for work already in progress. For security or privacy concerns, use [private reporting guidance](SECURITY.md).
 
-## Make a change once terms are agreed
+## Make a change
 
 Fork the repository on GitHub. Replace YOUR-USERNAME in these commands with your handle.
 
