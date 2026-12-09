@@ -569,6 +569,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 font-sans text-slate-900 selection:bg-emerald-100 selection:text-emerald-900">
+      <aside aria-label="Demo notice" className="bg-amber-50 px-4 py-2 text-center text-sm text-amber-950 border-b border-amber-200">
+        <strong>DawaSetu demo.</strong> Stock and bookings are simulated. Use fictional details only. Do not use results for medical decisions.
+      </aside>
       {/* Universal Header with City/Locality Picker & Basket Trigger */}
       <Header
         currentTab={currentTab}
