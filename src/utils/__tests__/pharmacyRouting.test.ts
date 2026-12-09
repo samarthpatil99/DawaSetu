@@ -263,32 +263,37 @@ function runTests() {
   // 9. Test Mode-Aware TTL Cache (5m Driving/Walking vs 60s Transit)
   clearRouteCache();
   const t0 = 1_000_000;
-  setCachedRoute(drivingNorm, t0);
-  setCachedRoute(transitNorm, t0);
+  const cacheCases = [
+    { route: drivingNorm, ttl: DRIVING_WALKING_CACHE_TTL_MS },
+    { route: walkingNorm, ttl: DRIVING_WALKING_CACHE_TTL_MS },
+    { route: transitNorm, ttl: TRANSIT_CACHE_TTL_MS },
+  ];
+  for (const { route } of cacheCases) setCachedRoute(route, t0);
 
-  // At t0 + 30s: both cached
-  assert.ok(getCachedRoute(ORIGIN, DESTINATION, 'DRIVING', t0 + 30_000));
-  assert.ok(getCachedRoute(ORIGIN, DESTINATION, 'TRANSIT', t0 + 30_000));
+  // Entries are isolated by travel mode even when the endpoints are the same.
+  assert.equal(getCachedRoute(ORIGIN, DESTINATION, 'WALKING', t0 + 1), walkingNorm);
+  assert.equal(getCachedRoute(ORIGIN, DESTINATION, 'DRIVING', t0 + 1), drivingNorm);
+  assert.equal(getCachedRoute(ORIGIN, DESTINATION, 'TRANSIT', t0 + 1), transitNorm);
 
-  // At t0 + 61s: TRANSIT expired, DRIVING still valid
-  assert.equal(
-    getCachedRoute(ORIGIN, DESTINATION, 'TRANSIT', t0 + TRANSIT_CACHE_TTL_MS + 1000),
-    null
-  );
-  assert.ok(
-    getCachedRoute(ORIGIN, DESTINATION, 'DRIVING', t0 + TRANSIT_CACHE_TTL_MS + 1000)
-  );
-
-  // At t0 + 5m + 1s: DRIVING expired
-  assert.equal(
-    getCachedRoute(
-      ORIGIN,
-      DESTINATION,
-      'DRIVING',
-      t0 + DRIVING_WALKING_CACHE_TTL_MS + 1000
-    ),
-    null
-  );
+  // A fixed clock checks just-before, exact-expiry, and just-after without sleeping.
+  for (const { route, ttl } of cacheCases) {
+    assert.equal(
+      getCachedRoute(ORIGIN, DESTINATION, route.travelMode, t0 + ttl - 1),
+      route,
+      `${route.travelMode} stays cached just before expiry`
+    );
+    assert.equal(
+      getCachedRoute(ORIGIN, DESTINATION, route.travelMode, t0 + ttl),
+      null,
+      `${route.travelMode} expires at the exact TTL boundary`
+    );
+    assert.equal(
+      getCachedRoute(ORIGIN, DESTINATION, route.travelMode, t0 + ttl + 1),
+      null,
+      `${route.travelMode} stays expired just after the boundary`
+    );
+  }
+  clearRouteCache();
 
   console.log('All pharmacyRouting unit tests passed successfully.');
 }
